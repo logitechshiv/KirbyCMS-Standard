@@ -1,0 +1,55 @@
+# ... existing code in site.yml ...
+  quiz:
+    label: Frage
+    icon: question
+    columns:
+      main:
+        width: 1/1
+        sections:
+          quiz_settings:
+            type: fields
+            fields:
+
+
+              quiz_redirects:
+                label: Points → Redirect Page
+                type: structure
+               
+                help: User will be redirected to the page where points match the highest rule.
+                fields:
+
+                  min_points:
+                    label: Minimum Points
+                    type: number
+                    required: true
+                    min: 0
+
+                  redirect_page:
+                    label: Redirect Page
+                    type: pages
+                    multiple: false
+                    required: true
+
+              quiz_steps:
+                label: Questions
+                type: structure
+                fields:
+                  question:
+                    label: Question
+                    type: text
+                  options:
+                    label: Answer Options
+                    type: structure
+                    fields:
+                      option_text:
+                        label: Option Text
+                        type: text
+                      points:
+                        label: Points
+                        type: number
+                        width: 1/2
+                        default: 0
+                        help: Enter the points for this answer option.
+      
+
+
